@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naveen Portfolio</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      padding: 0; 
+      scroll-behavior: smooth;
+      background: #f4f4f9;
+    }
+    header { 
+      background: #333; 
+      color: white; 
+      padding: 15px; 
+      text-align: center; 
+      position: sticky; 
+      top: 0; 
+      z-index: 1000; 
+    }
+    nav a { 
+      color: white; 
+      margin: 0 15px; 
+      text-decoration: none; 
+      font-weight: bold; 
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #4CAF50; }
+    section { 
+      padding: 60px 20px; 
+      max-width: 900px; 
+      margin: auto; 
+      opacity: 0; 
+      transform: translateY(30px); 
+      transition: opacity 0.8s ease, transform 0.8s ease; 
+    }
+    section.show { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+    h1 { color: #333; }
+    /* Skills Section */
+    #skills ul { 
+      list-style: none; 
+      padding: 0; 
+    }
+    #skills li { 
+      background: #fff; 
+      padding: 12px; 
+      margin: 8px 0; 
+      border-radius: 6px; 
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+      font-weight: bold;
+      transition: transform 0.3s;
+    }
+    #skills li:hover { transform: translateX(5px); }
+    /* Projects */
+    .project-card { 
+      background: #fff; 
+      padding: 15px; 
+      margin: 15px 0; 
+      border-radius: 6px; 
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+    }
+    .project-card img { 
+      width: 70%;
+      max-width: 400px; 
+      border-radius: 6px; 
+      margin-bottom: 10px; 
+    }
+    footer { 
+      background: #333; 
+      color: white; 
+      text-align: center; 
+      padding: 15px; 
+      margin-top: 30px; 
+    }
+    /* Contact */
+    #contact form { 
+      display: flex; 
+      flex-direction: column; 
+    }
+    #contact input, 
+    #contact textarea { 
+      padding: 10px; 
+      margin: 10px 0; 
+      border: 1px solid #ccc; 
+      border-radius: 5px; 
+    }
+    #contact button { 
+      padding: 10px; 
+      background: #4CAF50; 
+      color: white; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-weight: bold;
+    }
+    #contact button:hover { background: #45a049; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h1>About Me</h1>
+    <p>Hello everyone, I’m <strong>Naveen</strong>. I am passionate about development and skilled in Python and web development. 
+       Currently, I’m working in a team on a mini-project which has strengthened my knowledge of Docker, Jenkins, 
+       and most importantly CI/CD pipelines.</p>
+  </section>
+
+  <section id="skills">
+    <h1>Skills</h1>
+    <ul>
+      <li>HTML5 & CSS3</li>
+      <li>JavaScript</li>
+      <li>Python</li>
+      <li>Docker & Jenkins</li>
+      <li>CI/CD Pipelines</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h1>Projects</h1>
+    <div class="project-card">
+      <img src="images/portfolio.jpg" alt="Portfolio Project">
+      <h3>Portfolio Website</h3>
+      <p>A clean personal portfolio website built with HTML, CSS, and JavaScript.</p>
+    </div>
+    <div class="project-card">
+      <img src="images/team-project.jpg" alt="Team Project">
+      <h3>Team Mini Project</h3>
+      <p>A collaborative mini-project that strengthened my teamwork and development skills.</p>
+    </div>
+    <div class="project-card">
+      <img src="images/ci-cd.jpg" alt="CI/CD Project">
+      <h3>CI/CD Pipeline</h3>
+      <p>Implemented continuous integration and delivery using Docker and Jenkins.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h1>Contact</h1>
+    <form action="mailto:navi25231@gmail.com" method="post" enctype="text/plain">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Naveen</p>
+  </footer>
+
+  <script>
+    // Section scroll animation
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      const trigger = window.innerHeight / 1.2;
+      sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        if (top < trigger) section.classList.add("show");
+      });
+    });
+  </script>
+
+</body>
+</html>
